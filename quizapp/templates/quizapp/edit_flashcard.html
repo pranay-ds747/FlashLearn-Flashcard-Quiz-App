@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Flashcard - FlashLearn</title>
+</head>
+<body>
+
+    <h1>✏️ Edit Flashcard</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Question:</label><br>
+        <input type="text" name="question"
+               value="{{ card.question }}" required>
+        <br><br>
+
+        <label>Answer:</label><br>
+        <textarea name="answer" required>{{ card.answer }}</textarea>
+        <br><br>
+
+        <label>Category:</label><br>
+        <select name="category" required>
+            <option value="Python" {% if card.category == "Python" %}selected{% endif %}>Python</option>
+            <option value="Java" {% if card.category == "Java" %}selected{% endif %}>Java</option>
+            <option value="HTML" {% if card.category == "HTML" %}selected{% endif %}>HTML</option>
+            <option value="CSS" {% if card.category == "CSS" %}selected{% endif %}>CSS</option>
+            <option value="SQL" {% if card.category == "SQL" %}selected{% endif %}>SQL</option>
+            <option value="General" {% if card.category == "General" %}selected{% endif %}>General</option>
+        </select>
+        <br><br>
+
+        <button type="submit">Save Changes</button>
+    </form>
+
+    <br>
+    <a href="/">Cancel</a>
+
+</body>
+</html>

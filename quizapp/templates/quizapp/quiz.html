@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlashLearn - Quiz Mode</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .quiz-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            background: #1e293b;
+            border-radius: 15px;
+        }
+
+        .option {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            border: none;
+            border-radius: 8px;
+            background: #7c3aed;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .option:hover {
+            background: #5b21b6;
+        }
+
+        .start-button, .submit-button {
+            padding: 12px 25px;
+            background: #16a34a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .question {
+            margin: 25px 0;
+            padding: 15px;
+            background: #334155;
+            border-radius: 10px;
+            text-align: left;
+        }
+.progress-text {
+    color: #c4b5fd;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+        .option-label {
+            display: block;
+            padding: 10px;
+            margin: 8px 0;
+            background: #475569;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .option-label:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+
+    <h1>🧠 FlashLearn Quiz</h1>
+    <h2>Test Your Knowledge!</h2>
+
+{% if result %}
+    <h2>🎉 Quiz Completed!</h2>
+    <a href="{% url 'quiz' %}" class="start-button">Try Again</a>
+<h3>Your Percentage: {{ percentage }}%</h3>
+<h2>{{ feedback }}</h2>
+{% elif questions %}
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for item in questions %}
+
+                <div class="question">
+
+<p class="progress-text">
+    Question {{ forloop.counter }} of {{ questions|length }}
+</p>
+
+<h3>{{ item.question }}</h3>
+                    {% for option in item.options %}
+
+                        <label class="option-label">
+                            <input
+                                type="radio"
+                                name="question_{{ forloop.parentloop.counter0 }}"
+                                value="{{ option }}"
+                                required
+                            >
+                            {{ option }}
+                        </label>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit" class="submit-button">
+                Submit Quiz
+            </button>
+
+        </form>
+
+    {% else %}
+
+        <p>No flashcards available. Add flashcards first!</p>
+
+    {% endif %}
+
+    <br><br>
+
+    <a href="/" style="color: #c4b5fd;">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>
