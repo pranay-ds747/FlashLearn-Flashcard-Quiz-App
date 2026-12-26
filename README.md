@@ -4,6 +4,7 @@ FlashLearn is a simple web application I developed using Python and Django. It h
 
 I built this project as part of my CodeAlpha internship task.
 
+![FlashLearn Homepage](flashlearn-home.png)
 ## Features
 
 - Add flashcards with questions and answers.
